@@ -196,6 +196,21 @@
   box-shadow: 0 4px 15px rgba(0, 180, 216, 0.4);
 }
 
+.gymflow-navbar { background: #0b1422; border-bottom-color: #1e293b; }
+.navbar-nav { background: #111d2e; border-color: #253247; }
+.nav-btn { color: #94a3b8; }
+.nav-btn.active { color: #05251d; background: #10b981; box-shadow: none; }
+.login-btn { background: #10b981; color: #05251d; }
+.user-profile { background: #111d2e; border-color: #253247; }
+.user-avatar { background: #10b981; color: #05251d; }
+.user-role { color: #34d399; }
+
+@media (max-width: 900px) {
+  .navbar-container { justify-content: center; flex-wrap: wrap; }
+  .navbar-nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
+  .navbar-status { display: none; }
+}
+
 @media (max-width: 768px) {
   .navbar-container {
     flex-direction: column;
@@ -203,31 +218,17 @@
     gap: 0.6rem;
   }
 
-  .gymflow-navbar { background: #0b1422; border-bottom-color: #1e293b; }
-  .navbar-container { max-width: 1200px; flex-wrap: wrap; }
-  .navbar-nav { background: #111d2e; border-color: #253247; }
-  .nav-btn { color: #94a3b8; }
-  .nav-btn.active { color: #05251d; background: #10b981; box-shadow: none; }
-  .login-btn { background: #10b981; color: #05251d; }
-  .user-profile { background: #111d2e; border-color: #253247; }
-  .user-avatar { background: #10b981; color: #05251d; }
-  .user-role { color: #34d399; }
-  .navbar-status { margin-left: auto; }
-  @media (max-width: 900px) {
-    .navbar-container { justify-content: center; }
-    .navbar-nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
-    .navbar-status { display: none; }
-  }
-  @media (max-width: 600px) {
-    .navbar-container { padding: 10px 12px; }
-    .nav-btn { padding: 8px 10px; white-space: nowrap; font-size: .76rem; }
-    .nav-icon { display: none; }
-    .navbar-user { margin-left: auto; }
-    .user-info { display: none; }
-  }
   .navbar-nav {
     width: 100%;
     justify-content: space-around;
   }
+}
+
+@media (max-width: 600px) {
+  .navbar-container { padding: 10px 12px; }
+  .nav-btn { padding: 8px 10px; white-space: nowrap; font-size: .76rem; }
+  .nav-icon { display: none; }
+  .navbar-user { margin-left: auto; }
+  .user-info { display: none; }
 }
 

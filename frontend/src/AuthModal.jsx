@@ -156,7 +156,7 @@ function AuthModal({ isOpen, onClose, onAuthSuccess }) {
           <section className="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title" onClick={(e) => e.stopPropagation()}>
             <h3 id="privacy-title">Privacidad y uso responsable</h3>
             <p>GymFlow protege las contraseñas mediante hash criptográfico bcrypt; no se guardan en texto legible. Tus datos de cuenta y entrenamiento se usan para ofrecer las funciones que solicitas y no se venden ni se comparten con terceros para publicidad.</p>
-            <p>Las consultas que envías a GymBro pueden procesarse mediante Google Gemini para generar respuestas. No incluyas información sensible o datos de salud identificables. La orientación de IA es general y no sustituye una evaluación profesional.</p>
+            <p>Las consultas que envías a GymBro pueden procesarse mediante proveedores de IA (DeepSeek, OpenAI y Google Gemini) para generar respuestas. No incluyas información sensible o datos de salud identificables. La orientación de IA es general y no sustituye una evaluación profesional.</p>
             <p>El diseño de GymFlow considera como referencia las leyes chilenas N.º 21.459 y N.º 19.628. Este aviso no constituye asesoría jurídica ni certificación de cumplimiento. Puedes cerrar sesión cuando quieras; para solicitudes sobre tus datos, contacta al administrador del servicio.</p>
             <button type="button" className="auth-submit-btn" onClick={() => setPrivacyOpen(false)}>Entendido</button>
           </section>

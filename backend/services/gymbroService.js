@@ -41,15 +41,14 @@ function redactPersonalData(text) {
     .replace(/\b\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]\b/g, PERSONAL_DATA_PLACEHOLDER)
     .replace(/(?:\+?56[\s.-]?)?(?:\(?0?9\)?[\s.-]?)\d{4}[\s.-]?\d{4}\b/g, PERSONAL_DATA_PLACEHOLDER)
     .replace(
-      /\b(?:me llamo|mi nombre(?: completo)? es|nombre(?: completo)?\s*[:=]|soy|my name is)\s+[\p{L}'’-]+(?:\s+(?!(?:y|pero|para|con|quiero|necesito|estoy|tengo|mi|me|que|el|la)\b)[\p{L}'’-]+){0,2}/giu,
+      /\b(?:me llamo|mi nombre(?: completo)? es|nombre(?: completo)?\s*[:=]|my name is)\s+[\p{L}'’-]+(?:\s+(?!(?:y|pero|para|con|quiero|necesito|estoy|tengo|mi|me|que|el|la)\b)[\p{L}'’-]+){0,2}/giu,
       PERSONAL_DATA_PLACEHOLDER
     )
     .replace(
       /\b(?:contraseña|clave|password|passcode)\s*(?:es|is|:|=)\s*[^,;.!?\r\n]+/gi,
       PERSONAL_DATA_PLACEHOLDER
     )
-    .replace(/\b(?:contraseña|clave|password|passcode)\s+[^\s,;.!?]+/gi, PERSONAL_DATA_PLACEHOLDER)
-    .replace(/(?<![\p{L}])\p{Lu}[\p{L}'’-]+\s+\p{Lu}[\p{L}'’-]+(?![\p{L}])/gu, PERSONAL_DATA_PLACEHOLDER);
+    .replace(/\b(?:contraseña|clave|password|passcode)\s+[^\s,;.!?]+/gi, PERSONAL_DATA_PLACEHOLDER);
 }
 
 function sanitizeText(value) {

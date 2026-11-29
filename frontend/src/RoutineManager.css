@@ -474,23 +474,24 @@
   margin: 0;
 }
 
+.routine-header h2, .routine-card-header h3, .routine-form-card h3, .routine-empty h3 { color: #f8fafc; }
+.routine-header p, .routine-desc, .routine-empty p { color: #94a3b8; }
+.create-routine-btn, .save-routine-btn, .prompt-btn { background: #10b981; color: #05251d; box-shadow: none; }
+.routine-auth-prompt, .routine-form-card, .routine-card, .routine-loading, .routine-empty { background: #111d2e; border-color: #253247; }
+.form-field input, .add-exercise-bar select, .number-input input { background: #0b1422; border-color: #334155; color: #f8fafc; }
+.day-chip.selected, .add-item-btn { background: #10b981; border-color: #10b981; color: #05251d; }
+.routine-card:hover { border-color: #10b981; }
+.routine-days .routine-day-badge { background: #10b98120; color: #6ee7b7; }
+.routine-exercises { background: #0b1422; }
+.ask-routine-btn { color: #6ee7b7; border-color: #334155; }
+.routine-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+
 @media (max-width: 600px) {
   .form-grid {
     grid-template-columns: 1fr;
   }
 
   .routine-container { max-width: 1160px; margin-top: 36px; }
-  .routine-header h2, .routine-card-header h3, .routine-form-card h3, .routine-empty h3 { color: #f8fafc; }
-  .routine-header p, .routine-desc, .routine-empty p { color: #94a3b8; }
-  .create-routine-btn, .save-routine-btn, .prompt-btn { background: #10b981; color: #05251d; box-shadow: none; }
-  .routine-auth-prompt, .routine-form-card, .routine-card, .routine-loading, .routine-empty { background: #111d2e; border-color: #253247; }
-  .form-field input, .add-exercise-bar select, .number-input input { background: #0b1422; border-color: #334155; color: #f8fafc; }
-  .day-chip.selected, .add-item-btn { background: #10b981; border-color: #10b981; color: #05251d; }
-  .routine-card:hover { border-color: #10b981; }
-  .routine-days .routine-day-badge { background: #10b98120; color: #6ee7b7; }
-  .routine-exercises { background: #0b1422; }
-  .ask-routine-btn { color: #6ee7b7; border-color: #334155; }
-  .routine-actions { display: flex; gap: 8px; margin-bottom: 10px; }
   .routine-actions .primary-button, .routine-actions .secondary-button { flex: 1; padding-inline: 8px; font-size: .74rem; }
 }
 
