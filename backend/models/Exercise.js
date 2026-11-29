@@ -79,13 +79,14 @@ const exerciseSchema = new mongoose.Schema(
             validate: {
                 validator(value) {
                     if (!value) return true;
+                    if (value.startsWith('/exercises/')) return true;
                     try {
                         return new URL(value).protocol === 'https:';
                     } catch {
                         return false;
                     }
                 },
-                message: 'La imagen debe usar una URL HTTPS válida.',
+                message: 'La imagen debe usar una ruta /exercises/ o una URL HTTPS válida.',
             },
         },
     },
