@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import './GymBroChat.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
 function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
   const [input, setInput] = useState('');
@@ -16,6 +16,7 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const sendingRef = useRef(false);
   const inputValue = input || initialPrompt || '';
   const suggestions = [
     'Rutina de empuje para principiantes',
@@ -37,9 +38,9 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
 
   const handleSend = async () => {
     const trimmed = inputValue.trim();
-    if (!trimmed || isTyping) return;
+    if (!trimmed || sendingRef.current) return;
 
-    // 1. Agregar mensaje del usuario al historial
+    sendingRef.current = true;
     const userMessage = { role: 'user', text: trimmed };
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
@@ -47,22 +48,38 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
     setIsTyping(true);
 
     try {
-      // 2. Petición POST al backend
       const { data } = await axios.post(`${API_URL}/api/gymbro`, {
-        pregunta: trimmed,
+        message: trimmed,
+        history: messages
+          .filter((message) => message.role === 'user' || message.role === 'gymbro')
+          .slice(-6)
+          .map((message) => ({
+            role: message.role === 'gymbro' ? 'assistant' : 'user',
+            content: message.text,
+          })),
       });
 
-      // 3. Agregar respuesta de GymBro al historial
-      const broMessage = { role: 'gymbro', text: data.respuesta };
+      const reply = data?.reply || data?.response;
+      if (typeof reply !== 'string' || !reply.trim()) {
+        throw new Error('El servidor no devolvió una respuesta válida.');
+      }
+
+      const broMessage = { role: 'gymbro', text: reply };
       setMessages((prev) => [...prev, broMessage]);
     } catch (error) {
-      console.error('Error al contactar a GymBro:', error);
+      const status = error.response?.status;
+      const errorText = status === 429
+        ? 'Has alcanzado el límite temporal de consultas. Espera unos minutos e inténtalo nuevamente.'
+        : status === 400
+          ? error.response?.data?.message || 'Revisa tu mensaje e inténtalo nuevamente.'
+          : 'GymBro no está disponible en este momento. Inténtalo nuevamente en unos minutos.';
       const errorMessage = {
         role: 'gymbro',
-        text: '⚠️ GymBro está descansando entre series... Intenta de nuevo en un momento.',
+        text: `⚠️ ${errorText}`,
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
+      sendingRef.current = false;
       setIsTyping(false);
       inputRef.current?.focus();
     }
@@ -124,7 +141,7 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
 
       <div className="chat-suggestions" aria-label="Consultas sugeridas">
         {suggestions.map((suggestion) => (
-          <button type="button" key={suggestion} onClick={() => setInput(suggestion)}>{suggestion}</button>
+          <button type="button" key={suggestion} onClick={() => setInput(suggestion)} disabled={isTyping}>{suggestion}</button>
         ))}
       </div>
 
@@ -134,6 +151,7 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
           ref={inputRef}
           type="text"
           placeholder="Escribe tu pregunta, crack..."
+          maxLength={800}
           value={inputValue}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}

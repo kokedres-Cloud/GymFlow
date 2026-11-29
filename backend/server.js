@@ -47,14 +47,6 @@ const authLimiter = rateLimit({
     legacyHeaders: false,
     message: { error: 'Demasiados intentos. Espera 15 minutos e inténtalo nuevamente.' },
 });
-const gymbroLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 30,
-    standardHeaders: 'draft-8',
-    legacyHeaders: false,
-    message: { error: 'Se alcanzó el límite temporal de consultas. Inténtalo más tarde.' },
-});
-
 app.get('/api/health', (req, res) => {
     const databaseConnected = mongoose.connection.readyState === 1;
     res.status(databaseConnected ? 200 : 503).json({
@@ -66,7 +58,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authLimiter, authRoutes);
-app.use('/api/gymbro', gymbroLimiter, gymbroRoutes);
+app.use('/api/gymbro', gymbroRoutes);
 app.use('/api/exercises', exerciseRoutes);
 app.use('/api/routines', routineRoutes);
 app.use('/api/progress', progressRoutes);
