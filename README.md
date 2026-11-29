@@ -29,7 +29,7 @@ Aplicación de entrenamiento con backend Express/MongoDB y frontend React/Vite. 
    npm run dev
    ```
 
-   Abre `http://localhost:5173`. La API queda en `http://localhost:5000`; `GET /api/health` informa el estado de MongoDB. Al conectar, se insertan 12 ejercicios iniciales solo si el catálogo está vacío.
+   Abre `http://localhost:5173`. La API queda en `http://localhost:5000`; `GET /api/health` informa el estado de MongoDB. Al conectar, se sincronizan 30 ejercicios base mediante upsert por nombre: los coincidentes reciben sus imágenes sin sobrescribir su contenido y los que faltan se insertan. No se eliminan registros previos ajenos al catálogo base.
 
 Para validar el bundle de producción: `npm run build --prefix frontend`.
 

@@ -36,7 +36,15 @@ const exerciseSchema = new mongoose.Schema(
             required: true,
             validate: [(steps) => steps.length > 0, 'Agrega al menos un paso de ejecución'],
         },
+        instructions: {
+            type: [{ type: String, trim: true, maxlength: 300 }],
+            default: [],
+        },
         erroresComunes: {
+            type: [{ type: String, trim: true, maxlength: 300 }],
+            default: [],
+        },
+        tips: {
             type: [{ type: String, trim: true, maxlength: 300 }],
             default: [],
         },
@@ -63,6 +71,22 @@ const exerciseSchema = new mongoose.Schema(
         imagenUrl: {
             type: String,
             default: '',
+        },
+        imageUrl: {
+            type: String,
+            trim: true,
+            default: '',
+            validate: {
+                validator(value) {
+                    if (!value) return true;
+                    try {
+                        return new URL(value).protocol === 'https:';
+                    } catch {
+                        return false;
+                    }
+                },
+                message: 'La imagen debe usar una URL HTTPS válida.',
+            },
         },
     },
     {

@@ -159,15 +159,20 @@
 .exercise-image-wrapper {
   position: relative;
   width: 100%;
-  height: 180px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #1c1c30;
+  background: #13182b;
+  border-radius: 15px 15px 0 0;
 }
 
 .exercise-image-wrapper img {
+  display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  border-radius: inherit;
   transition: transform 0.4s ease;
 }
 
@@ -321,6 +326,11 @@
 .exercise-card, .catalog-loading, .catalog-empty { background: #111d2e; border-color: #253247; }
 .exercise-card:hover { border-color: #10b981; box-shadow: 0 8px 24px #10b98116; }
 .exercise-content { gap: 10px; }
+.exercise-detail-image {
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+.exercise-detail-image img { border-radius: inherit; }
 .exercise-tags { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 .badge-muscle { color: #6ee7b7; border-color: #10b98166; background: #10b98118; }
 .badge-difficulty { position: static; padding: 3px 8px; }

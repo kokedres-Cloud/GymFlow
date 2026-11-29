@@ -7,8 +7,7 @@ const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 
 const connectDB = require('./config/db');
-const Exercise = require('./models/Exercise');
-const INITIAL_EXERCISES = require('./services/exerciseSeed');
+const seedExercises = require('./services/seedExercises');
 const gymbroRoutes = require('./routes/gymbroRoutes');
 const authRoutes = require('./routes/authRoutes');
 const exerciseRoutes = require('./routes/exerciseRoutes');
@@ -66,39 +65,10 @@ app.use((req, res) => res.status(404).json({ error: 'Recurso no encontrado.' }))
 
 app.use(errorHandler);
 
-const seedExercisesIfEmpty = async () => {
-    const count = await Exercise.countDocuments();
-    if (count === 0) {
-        await Exercise.bulkWrite(
-            INITIAL_EXERCISES.map((exercise) => ({
-                updateOne: {
-                    filter: { nombre: exercise.nombre },
-                    update: { $setOnInsert: exercise },
-                    upsert: true,
-                },
-            }))
-        );
-        console.log(`Catálogo inicial cargado: ${INITIAL_EXERCISES.length} ejercicios.`);
-        return;
-    }
-
-    for (const exercise of INITIAL_EXERCISES) {
-        const existing = await Exercise.findOne({ nombre: exercise.nombre });
-        if (!existing) continue;
-        if (!existing.equipamiento) existing.equipamiento = exercise.equipamiento;
-        if (!existing.instruccionesPasoAPaso?.length) {
-            existing.instruccionesPasoAPaso = exercise.instruccionesPasoAPaso;
-        }
-        if (!existing.erroresComunes?.length) existing.erroresComunes = exercise.erroresComunes;
-        if (!existing.videoUrl) existing.videoUrl = exercise.videoUrl;
-        if (existing.isModified()) await existing.save();
-    }
-};
-
 const startServer = async () => {
     try {
         await connectDB();
-        await seedExercisesIfEmpty();
+        await seedExercises();
     } catch (error) {
         console.error('MongoDB no disponible al iniciar:', error.message);
     }

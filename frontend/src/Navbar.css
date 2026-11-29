@@ -24,8 +24,21 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: max-content;
+  padding: 6px 14px;
+  color: #f8fafc;
+  background: rgba(19, 24, 43, 0.9);
+  border: 1px solid rgba(0, 180, 216, 0.35);
+  border-radius: 12px;
+  font: inherit;
   cursor: pointer;
   user-select: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.navbar-brand:hover {
+  border-color: #00b4d8;
+  box-shadow: 0 0 14px rgba(0, 180, 216, 0.18);
 }
 
 .brand-icon {
@@ -36,7 +49,7 @@
 .brand-title {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #f8fafc;
   letter-spacing: -0.5px;
 }
 
@@ -192,8 +205,6 @@
 
   .gymflow-navbar { background: #0b1422; border-bottom-color: #1e293b; }
   .navbar-container { max-width: 1200px; flex-wrap: wrap; }
-  .navbar-brand { padding: 0; background: transparent; border: 0; }
-  .brand-accent { color: #10b981; }
   .navbar-nav { background: #111d2e; border-color: #253247; }
   .nav-btn { color: #94a3b8; }
   .nav-btn.active { color: #05251d; background: #10b981; box-shadow: none; }

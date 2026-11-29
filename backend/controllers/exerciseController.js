@@ -42,7 +42,7 @@ const create = async (req, res, next) => {
     try {
         const {
             nombre, grupoMuscular, dificultad, equipamiento, descripcion,
-            instruccionesPasoAPaso, erroresComunes, videoUrl,
+            instruccionesPasoAPaso, erroresComunes, videoUrl, imageUrl, instructions, tips,
         } = req.body;
         if (!nombre || !grupoMuscular || !descripcion || !Array.isArray(instruccionesPasoAPaso)) {
             return res.status(400).json({
@@ -56,8 +56,12 @@ const create = async (req, res, next) => {
             equipamiento,
             descripcion,
             instruccionesPasoAPaso,
+            instructions: instructions || instruccionesPasoAPaso,
             erroresComunes,
+            tips: tips || erroresComunes || [],
             videoUrl,
+            imageUrl,
+            imagenUrl: imageUrl,
         });
         res.status(201).json({
             message: 'Ejercicio creado con éxito.',

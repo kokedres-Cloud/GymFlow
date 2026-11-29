@@ -48,7 +48,8 @@ const create = async (data) => {
 const update = async (id, data) => {
     const allowedFields = [
         'nombre', 'grupoMuscular', 'dificultad', 'equipamiento', 'descripcion',
-        'instruccionesPasoAPaso', 'erroresComunes', 'videoUrl',
+        'instruccionesPasoAPaso', 'instructions', 'erroresComunes', 'tips',
+        'videoUrl', 'imageUrl',
     ];
     const updateData = Object.fromEntries(
         Object.entries(data).filter(([key]) => allowedFields.includes(key))

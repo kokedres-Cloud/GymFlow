@@ -7,8 +7,30 @@ const GROUPS = ['todos', 'pecho', 'espalda', 'hombros', 'biceps', 'triceps', 'pi
 const API_ERROR = 'No pudimos cargar el catálogo. Comprueba la conexión e inténtalo nuevamente.';
 const blankExercise = {
   nombre: '', grupoMuscular: 'pecho', dificultad: 'principiante', equipamiento: '',
-  descripcion: '', instruccionesPasoAPaso: '', erroresComunes: '', videoUrl: '',
+  descripcion: '', instruccionesPasoAPaso: '', erroresComunes: '', videoUrl: '', imageUrl: '',
 };
+
+function escapeSvgText(value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
+  return String(value || '').replace(/[&<>"']/g, (character) => entities[character]);
+}
+
+function getExerciseFallbackImage(exercise) {
+  const name = escapeSvgText(exercise.nombre);
+  const group = escapeSvgText(exercise.grupoMuscular);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a0e1a"/><stop offset="1" stop-color="#1e243d"/></linearGradient></defs><rect width="800" height="450" fill="url(#bg)"/><circle cx="400" cy="145" r="52" fill="#13182b" stroke="#00b4d8" stroke-opacity=".45" stroke-width="2"/><g fill="none" stroke="#00b4d8" stroke-linecap="round" stroke-width="11"><path d="M360 145h80M370 128v34M430 128v34"/></g><text x="400" y="275" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs">${name}</text><text x="400" y="325" fill="#00b4d8" font-family="Inter,Arial,sans-serif" font-size="22" text-anchor="middle">${group}</text></svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function handleExerciseImageError(event, exercise) {
+  const image = event.currentTarget;
+  if (image.dataset.fallbackApplied) {
+    image.style.display = 'none';
+    return;
+  }
+  image.dataset.fallbackApplied = 'true';
+  image.src = getExerciseFallbackImage(exercise);
+}
 
 function getEmbedUrl(url) {
   try {
@@ -147,6 +169,15 @@ function ExerciseCatalog({ user, onAskGymbro, onNotify }) {
         <div className="exercises-grid">
           {filteredExercises.map((ex) => (
             <div key={ex._id} className="exercise-card">
+              <div className="exercise-image-wrapper">
+                <img
+                  src={ex.imageUrl || ex.imagenUrl || getExerciseFallbackImage(ex)}
+                  alt={`${ex.nombre} — ${ex.grupoMuscular}`}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => handleExerciseImageError(event, ex)}
+                />
+              </div>
               <div className="exercise-content">
                 <div className="exercise-tags">
                   <span className="badge-muscle">{ex.grupoMuscular}</span>
@@ -178,6 +209,7 @@ function ExerciseCatalog({ user, onAskGymbro, onNotify }) {
             </div>
             <label>Equipamiento<input maxLength={150} value={form.equipamiento} onChange={(e) => setForm({ ...form, equipamiento: e.target.value })} /></label>
             <label>Descripción<textarea required maxLength={500} value={form.descripcion} onChange={(e) => setForm({ ...form, descripcion: e.target.value })} /></label>
+            <label>URL HTTPS de imagen (opcional)<input type="url" pattern="https://.*" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} /></label>
             <label>Pasos (uno por línea)<textarea required value={form.instruccionesPasoAPaso} onChange={(e) => setForm({ ...form, instruccionesPasoAPaso: e.target.value })} /></label>
             <label>Errores comunes (uno por línea)<textarea value={form.erroresComunes} onChange={(e) => setForm({ ...form, erroresComunes: e.target.value })} /></label>
             <label>URL HTTPS de guía o video<input type="url" required pattern="https://.*" value={form.videoUrl} onChange={(e) => setForm({ ...form, videoUrl: e.target.value })} /></label>
@@ -189,6 +221,15 @@ function ExerciseCatalog({ user, onAskGymbro, onNotify }) {
         <div className="dialog-backdrop" onClick={() => setSelectedExercise(null)}>
           <section className="feature-dialog exercise-detail" role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="dialog-close" onClick={() => setSelectedExercise(null)} aria-label="Cerrar">×</button>
+            <div className="exercise-image-wrapper exercise-detail-image">
+              <img
+                src={selectedExercise.imageUrl || selectedExercise.imagenUrl || getExerciseFallbackImage(selectedExercise)}
+                alt={`${selectedExercise.nombre} — ${selectedExercise.grupoMuscular}`}
+                loading="lazy"
+                decoding="async"
+                onError={(event) => handleExerciseImageError(event, selectedExercise)}
+              />
+            </div>
             <p className="eyebrow">{selectedExercise.grupoMuscular} · {selectedExercise.dificultad}</p>
             <h3>{selectedExercise.nombre}</h3>
             <p>{selectedExercise.descripcion}</p>
