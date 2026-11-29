@@ -3,19 +3,19 @@
    ============================================ */
 
 /* ---------- Variables ---------- */
-:root {
-  --gymbro-bg: #0d0d0d;
-  --gymbro-surface: #1a1a2e;
-  --gymbro-surface-light: #22223a;
+.gymbro-chat {
+  --gymbro-bg: #0a0e1a;
+  --gymbro-surface: #13182b;
+  --gymbro-surface-light: #1e243d;
   --gymbro-accent: #00b4d8;
   --gymbro-accent-glow: rgba(0, 180, 216, 0.25);
-  --gymbro-user-bubble: #0077b6;
-  --gymbro-bot-bubble: #1e1e34;
-  --gymbro-text: #e0e0e0;
-  --gymbro-text-muted: #8899aa;
-  --gymbro-border: #2a2a4a;
+  --gymbro-user-bubble: #0e7490;
+  --gymbro-bot-bubble: #13182b;
+  --gymbro-text: #e2e8f0;
+  --gymbro-text-muted: #94a3b8;
+  --gymbro-border: rgba(0, 180, 216, 0.2);
   --gymbro-radius: 16px;
-  --gymbro-font: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  --gymbro-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* ---------- Contenedor principal ---------- */
@@ -51,7 +51,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gymbro-accent), #0077b6);
+  background: linear-gradient(135deg, var(--gymbro-accent), var(--gymbro-user-bubble));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,7 +63,7 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--gymbro-text);
   letter-spacing: 0.5px;
 }
 
@@ -158,7 +158,7 @@
 /* Burbuja del usuario */
 .gymbro-bubble--user .gymbro-bubble-content {
   background: linear-gradient(135deg, var(--gymbro-user-bubble), var(--gymbro-accent));
-  color: #fff;
+  color: var(--gymbro-text);
   border-bottom-right-radius: 4px;
   box-shadow: 0 2px 12px rgba(0, 119, 182, 0.3);
 }
@@ -200,6 +200,57 @@
     transform: scale(1);
     opacity: 1;
   }
+}
+
+/* ---------- Sugerencias y aviso ---------- */
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 16px;
+  font-family: var(--gymbro-font);
+}
+
+.chat-suggestions button {
+  flex: 0 1 auto;
+  padding: 7px 12px;
+  color: #e2e8f0;
+  background: rgba(30, 36, 61, 0.9);
+  border: 1px solid rgba(0, 180, 216, 0.35);
+  border-radius: 999px;
+  font-family: var(--gymbro-font);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.chat-suggestions button:hover:not(:disabled) {
+  background: #1e243d;
+  border-color: #00b4d8;
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.2);
+}
+
+.chat-suggestions button:focus-visible {
+  outline: 2px solid #00b4d8;
+  outline-offset: 2px;
+}
+
+.chat-suggestions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.chat-ethics-notice {
+  margin: 0;
+  padding: 8px 16px 12px;
+  color: #94a3b8;
+  background: transparent;
+  border: 0;
+  font-family: var(--gymbro-font);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 /* ---------- Barra de input ---------- */
@@ -244,8 +295,8 @@
   height: 44px;
   border: none;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gymbro-accent), #0077b6);
-  color: #fff;
+  background: linear-gradient(135deg, var(--gymbro-accent), var(--gymbro-user-bubble));
+  color: var(--gymbro-text);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -291,26 +342,5 @@
     border-radius: 0;
     border: none;
   }
-
-  .gymbro-chat {
-    max-width: 780px;
-    height: min(78vh, 760px);
-    max-height: 820px;
-    margin: 24px auto;
-    background: #0b1422;
-    border-color: #253247;
-  }
-  .gymbro-header { background: #111d2e; }
-  .gymbro-avatar { background: linear-gradient(135deg, #10b981, #059669); color: #05251d; }
-  .gymbro-status { color: #34d399; }
-  .gymbro-messages { background: radial-gradient(ellipse at 20% 80%, #10b9810a, transparent 60%), #0b1422; }
-  .gymbro-bubble--bot .gymbro-bubble-content { background: #111d2e; border-color: #253247; }
-  .gymbro-bubble--user .gymbro-bubble-content { background: #047857; }
-  .gymbro-input-bar { background: #111d2e; }
-  .gymbro-input-bar button { background: #10b981; color: #05251d; }
-  .chat-suggestions { display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto; background: #0b1422; }
-  .chat-suggestions button { flex: 0 0 auto; color: #a7f3d0; background: #102a2a; border: 1px solid #1f5547; border-radius: 18px; padding: 7px 11px; font-size: .75rem; }
-  .chat-ethics-notice { padding: 10px 16px; color: #94a3b8; background: #111d2e; border-top: 1px solid #253247; text-align: center; font-size: .7rem; line-height: 1.5; }
-  @media (max-width: 560px) { .gymbro-chat { height: calc(100dvh - 135px); max-height: 760px; margin: 12px; border: 1px solid #253247; border-radius: 16px; } }
 }
 

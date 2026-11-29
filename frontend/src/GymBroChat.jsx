@@ -9,7 +9,7 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
   const [messages, setMessages] = useState([
     {
       role: 'gymbro',
-      text: '¡Qué onda, crack! 💪 Soy GymBro, tu asistente de entrenamiento. Pregúntame lo que quieras sobre rutinas, ejercicios o nutrición. ¡Vamos con todo!',
+      text: '¡Qué pasa, crack! 💪 Soy GymBro, tu compañero de entrenamiento. Pregúntame de técnica, máquinas, fuerza, hipertrofia o nutrición deportiva. ¡A darle con cabeza y con todo!',
     },
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -19,9 +19,9 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
   const sendingRef = useRef(false);
   const inputValue = input || initialPrompt || '';
   const suggestions = [
-    'Rutina de empuje para principiantes',
-    'Cómo mejorar mi técnica en sentadilla',
-    'Consejos generales de alimentación post-entreno',
+    'Series para fuerza vs. hipertrofia',
+    'Cómo ajustar bien las máquinas del gym',
+    'Nutrición según mi tipo de cuerpo',
   ];
 
   useEffect(() => {
@@ -92,6 +92,14 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
     }
   };
 
+  const renderMessageText = (text) =>
+    text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      return part;
+    });
+
   return (
     <div className="gymbro-chat">
       {/* Header */}
@@ -118,7 +126,7 @@ function GymBroChat({ initialPrompt, onClearInitialPrompt }) {
               <span className="gymbro-bubble-avatar">🏋️</span>
             )}
             <div className="gymbro-bubble-content">
-              <p>{msg.text}</p>
+              <p>{renderMessageText(msg.text)}</p>
             </div>
           </div>
         ))}
